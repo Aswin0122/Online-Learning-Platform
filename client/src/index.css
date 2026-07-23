@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #a855f7;
+  --primary-hover: #9333ea;
+  --bg-main: #f8fafc;
+  --text-main: #1e293b;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --header-text: #1e293b;
+}
+
+.dark {
+  --bg-main: #0f172a;
+  --text-main: #f1f5f9;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+  --header-bg: rgba(15, 23, 42, 0.8);
+  --header-text: #f1f5f9;
+  --slate-800: #f1f5f9; /* Override text color variable if used */
+}
+
+/* Use semantic variables for body and root elements */
+body {
+  @apply bg-bg-main text-text-main transition-colors duration-300 min-h-screen;
+}
+
+/* Ensure common utility classes respond to dark mode variables */
+@layer utilities {
+  .bg-card {
+    background-color: var(--card-bg);
+  }
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-bg-main: var(--bg-main);
+  --color-text-main: var(--text-main);
+  --color-card-bg: var(--card-bg);
+  --color-border-main: var(--border-color);
+  --color-header-bg: var(--header-bg);
+  --color-header-text: var(--header-text);
+
+  /* Override ALL teal shades with primary-based variations if possible, 
+     but at least the main ones used in the UI */
+  --color-teal-50: var(--primary); /* Approximation */
+  --color-teal-100: var(--primary);
+  --color-teal-200: var(--primary);
+  --color-teal-300: var(--primary);
+  --color-teal-400: var(--primary);
+  --color-teal-500: var(--primary);
+  --color-teal-600: var(--primary-hover);
+  --color-teal-700: var(--primary-hover);
+  --color-teal-800: var(--primary-hover);
+  --color-teal-900: var(--primary-hover);
+
+  --animate-fade-in: fade-in 1s ease-out both;
+  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-up-1: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  --animate-slide-up-2: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  --animate-slide-up-3: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+  --animate-zoom-in: zoom-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-right: slide-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-left: slide-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes slide-up { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
+  @keyframes zoom-in { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes slide-right { 0% { opacity: 0; transform: translateX(-40px); } 100% { opacity: 1; transform: translateX(0); } }
+  @keyframes slide-left { 0% { opacity: 0; transform: translateX(40px); } 100% { opacity: 1; transform: translateX(0); } }
+  @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+}
+
+body {
+  @apply bg-bg-main text-text-main transition-colors duration-300;
+}
+
+.card-vibe {
+  @apply bg-card-bg border border-border-main rounded-3xl shadow-sm hover:shadow-md transition-all;
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "group": "Account & Security",
+    "items": [
+      { "id": "profile", "label": "Profile Settings", "icon": "HiUserCircle", "path": "/admin/settings/profile", "priority": "MVP" },
+      { "id": "security", "label": "Security & Password", "icon": "HiShieldCheck", "path": "/admin/settings/security", "priority": "MVP" },
+      { "id": "notifications", "label": "Notifications", "icon": "HiBell", "path": "/admin/settings/notifications", "priority": "Advanced" }
+    ]
+  },
+  {
+    "group": "Preferences",
+    "items": [
+      { "id": "appearance", "label": "Appearance", "icon": "HiSwatch", "path": "/admin/settings/appearance", "priority": "Advanced" },
+      { "id": "language", "label": "Language & Region", "icon": "HiGlobeAmericas", "path": "/admin/settings/language", "priority": "Advanced" }
+    ]
+  },
+  {
+    "group": "Infrastructure",
+    "items": [
+      { "id": "system", "label": "System Settings", "icon": "HiCog8Tooth", "path": "/admin/settings/system", "priority": "MVP" }
+    ]
+  },
+  {
+    "group": "Advanced",
+    "items": [
+      { "id": "logs", "label": "Logs / Reports", "icon": "HiClipboardDocumentList", "path": "/admin/settings/logs", "priority": "Advanced" },
+      { "id": "danger", "label": "Danger Zone", "icon": "HiExclamationTriangle", "path": "/admin/settings/danger", "priority": "Advanced", "variant": "danger" }
+    ]
+  }
+]
